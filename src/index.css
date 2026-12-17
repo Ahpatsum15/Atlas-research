@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@import "@xyflow/react/dist/style.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars for dense scientific panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* KaTeX dark mode legibility */
+.dark .katex {
+  color: #e2e8f0;
+}
+
+/* React Flow theme integration */
+.react-flow__controls {
+  box-shadow: none !important;
+  border: 1px solid rgb(226 232 240);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dark .react-flow__controls {
+  border-color: rgb(30 41 59);
+  background: rgb(15 23 42);
+}
+
+.dark .react-flow__controls-button {
+  background: rgb(15 23 42) !important;
+  color: rgb(226 232 240) !important;
+  border-bottom-color: rgb(30 41 59) !important;
+}
+
+.dark .react-flow__controls-button:hover {
+  background: rgb(30 41 59) !important;
+}
+
+.dark .react-flow__minimap {
+  background: rgb(15 23 42) !important;
+  border: 1px solid rgb(30 41 59);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

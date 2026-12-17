@@ -1,0 +1,6 @@
+{
+  "name": "Research Atlas",
+  "description": "Intelligent scientific literature mapping, mathematical analysis, and knowledge discovery platform for researchers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
